@@ -1,0 +1,64 @@
+{
+  "name": "you-can-do-it",
+  "displayName": "You Can Do It",
+  "description": "A simple VS Code extension that displays motivational message 'You can do it' in a view",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "youCanDoIt.moveSidebar",
+        "title": "Move View",
+        "icon": "$(arrow-right)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "youCanDoItContainer",
+          "title": "You Can Do It",
+          "icon": "$(heart)"
+        }
+      ]
+    },
+    "views": {
+      "youCanDoItContainer": [
+        {
+          "id": "youCanDoItView",
+          "name": "Motivation",
+          "when": "true",
+          "icon": "$(star-full)"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "youCanDoIt.moveSidebar",
+          "when": "view == youCanDoItView",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "typescript": "^4.9.4"
+  }
+}
